@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { groupDigits } from "./format";
 import {
   change,
   type DifficultyAdjustment,
@@ -80,7 +81,7 @@ describe("first period", () => {
   };
   it("counts blocks, not time, before block 2016", () => {
     expect(firstPeriod(base)).toBe(true);
-    expect(untilRetarget(base, 1_797_000_000_000)).toBe("in 1,732 blocks");
+    expect(untilRetarget(base, 1_797_000_000_000)).toBe(`in ${groupDigits(1732)} blocks`);
   });
   it("gives the time in later periods", () => {
     const later = { ...base, nextRetargetHeight: 4032, estimatedRetargetDate: 3 * 3_600_000 };

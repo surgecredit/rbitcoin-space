@@ -10,7 +10,6 @@ import { SectionHeader } from "../../components/SectionHeader";
 import { useNow } from "../../lib/clock";
 import {
   type DifficultyAdjustment,
-  firstPeriod,
   isDifficultyAdjustment,
   PERIOD,
   retargets,
