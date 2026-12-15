@@ -187,7 +187,10 @@ impl Period {
         let spacing = params.pow_target_spacing as f64;
         let mined = self.tip_height - self.start.height;
         let remaining_blocks = INTERVAL - mined;
-        let avg = if mined == 0 {
+        // The first period runs from genesis, whose timestamp is arbitrary: a custom signet
+        // started today keeps an old genesis date, and the pace from it reads as years per
+        // block. Use the target spacing there instead.
+        let avg = if mined == 0 || self.start.height == 0 {
             spacing
         } else {
             self.tip_time.saturating_sub(self.start.time) as f64 / f64::from(mined)
