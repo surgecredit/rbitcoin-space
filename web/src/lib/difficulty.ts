@@ -60,7 +60,9 @@ export const firstPeriod = (d: DifficultyAdjustment): boolean => d.nextRetargetH
 
 /** When the next retarget lands: a time from now, or in the first period only the blocks left. */
 export function untilRetarget(d: DifficultyAdjustment, now: number): string {
-  return firstPeriod(d) ? `in ${groupDigits(d.remainingBlocks)} blocks` : until(d.estimatedRetargetDate, now);
+  return firstPeriod(d)
+    ? `in ${groupDigits(d.remainingBlocks)} blocks`
+    : until(d.estimatedRetargetDate, now);
 }
 
 /** Time until a moment, in unix ms from now (also ms): `in 12 min`, `in 5 h 20 min`, `in 3 days`. */
