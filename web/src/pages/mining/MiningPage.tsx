@@ -10,10 +10,11 @@ import { SectionHeader } from "../../components/SectionHeader";
 import { useNow } from "../../lib/clock";
 import {
   type DifficultyAdjustment,
+  firstPeriod,
   isDifficultyAdjustment,
   PERIOD,
   retargets,
-  until,
+  untilRetarget,
 } from "../../lib/difficulty";
 import { formatFeeRate, formatUtc, groupDigits, isoTime, MISSING } from "../../lib/format";
 import { NETWORK_NAMES, type Network, paths } from "../../lib/network";
@@ -305,7 +306,7 @@ function Figures(props: {
                           "--pace": String(Math.min(1, Math.max(0, d().expectedBlocks / PERIOD))),
                         }}
                       />
-                      {until(d().estimatedRetargetDate, now() * 1000)}, at{" "}
+                      {untilRetarget(d(), now() * 1000)}, at{" "}
                       <span class="num">{groupDigits(d().nextRetargetHeight)}</span>
                     </>
                   );

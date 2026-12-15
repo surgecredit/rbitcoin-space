@@ -54,6 +54,15 @@ export function change(percent: number): Change {
     : { direction: "down", text: `Down ${amount}`, arrow: "↓" };
 }
 
+/** The first period is measured from genesis, whose timestamp is arbitrary (a custom signet
+ * started today keeps an old genesis date), so its time estimate reads as centuries. */
+export const firstPeriod = (d: DifficultyAdjustment): boolean => d.nextRetargetHeight === PERIOD;
+
+/** When the next retarget lands: a time from now, or in the first period only the blocks left. */
+export function untilRetarget(d: DifficultyAdjustment, now: number): string {
+  return firstPeriod(d) ? `in ${groupDigits(d.remainingBlocks)} blocks` : until(d.estimatedRetargetDate, now);
+}
+
 /** Time until a moment, in unix ms from now (also ms): `in 12 min`, `in 5 h 20 min`, `in 3 days`. */
 export function until(at: number, now: number): string {
   if (!Number.isFinite(at) || !Number.isFinite(now)) return "–";

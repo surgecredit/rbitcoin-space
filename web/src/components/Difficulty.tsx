@@ -7,13 +7,14 @@ import { useNow } from "../lib/clock";
 import {
   change,
   type DifficultyAdjustment as Reply,
+  firstPeriod,
   isDifficultyAdjustment,
   PERIOD,
   paceText,
   periodText,
   retargets,
   retargetUtc,
-  until,
+  untilRetarget,
 } from "../lib/difficulty";
 import { groupDigits } from "../lib/format";
 import { NETWORK_NAMES, type Network } from "../lib/network";
@@ -181,8 +182,10 @@ function Adjustment(props: { network: Network; tip: Accessor<string | undefined>
           <Show when={d()}>
             {(a) => (
               <>
-                <span class="num">{until(a().estimatedRetargetDate, now() * 1000)}</span>
-                <span class="difficulty__sub num">{retargetUtc(a().estimatedRetargetDate)}</span>
+                <span class="num">{untilRetarget(a(), now() * 1000)}</span>
+                <Show when={!firstPeriod(a())}>
+                  <span class="difficulty__sub num">{retargetUtc(a().estimatedRetargetDate)}</span>
+                </Show>
               </>
             )}
           </Show>

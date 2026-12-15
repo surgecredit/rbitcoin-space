@@ -2,12 +2,14 @@ import { describe, expect, it } from "vitest";
 import {
   change,
   type DifficultyAdjustment,
+  firstPeriod,
   isDifficultyAdjustment,
   paceText,
   periodText,
   retargets,
   retargetUtc,
   until,
+  untilRetarget,
 } from "./difficulty";
 
 const reply: DifficultyAdjustment = {
@@ -63,5 +65,26 @@ describe("difficulty wording", () => {
     expect(isDifficultyAdjustment(reply)).toBe(true);
     expect(isDifficultyAdjustment({ ...reply, remainingBlocks: "221" })).toBe(false);
     expect(isDifficultyAdjustment(null)).toBe(false);
+  });
+});
+
+describe("first period", () => {
+  const base: DifficultyAdjustment = {
+    progressPercent: 14,
+    difficultyChange: 0,
+    estimatedRetargetDate: 3_007_453_246_417,
+    remainingBlocks: 1732,
+    previousRetarget: 0,
+    nextRetargetHeight: 2016,
+    expectedBlocks: 0,
+  };
+  it("counts blocks, not time, before block 2016", () => {
+    expect(firstPeriod(base)).toBe(true);
+    expect(untilRetarget(base, 1_797_000_000_000)).toBe("in 1,732 blocks");
+  });
+  it("gives the time in later periods", () => {
+    const later = { ...base, nextRetargetHeight: 4032, estimatedRetargetDate: 3 * 3_600_000 };
+    expect(firstPeriod(later)).toBe(false);
+    expect(untilRetarget(later, 0)).toBe(until(later.estimatedRetargetDate, 0));
   });
 });
